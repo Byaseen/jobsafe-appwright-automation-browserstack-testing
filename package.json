@@ -1,0 +1,21 @@
+{
+  "name": "appwright-jobsafe",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "appwright": "^0.1.45",
+    "dotenv": "^17.4.2"
+  },
+  "overrides": {
+    "@playwright/test": "1.47.1"
+  }
+  
+}
