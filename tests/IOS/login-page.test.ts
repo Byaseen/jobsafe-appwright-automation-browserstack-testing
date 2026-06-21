@@ -1,9 +1,11 @@
-import { test, expect, ScrollDirection } from "appwright";
+import { test, expect } from "appwright";
 
 const wrongCredentials = {
     email: "test@test.com",
     password: "123123123123"
 }
+
+const invalidEmail = "asldkm1@asd";
 
 const validCredentials = {
     email: "wifihaf124@fanchatu.com",
@@ -15,15 +17,23 @@ test.describe('Login page', () => {
         await device.getByXpath("//XCUIElementTypeTextField[@value='Email']").fill(validCredentials.email);
         await device.getByXpath("//XCUIElementTypeSecureTextField[@value='Choose a password']").fill(validCredentials.password);
         await device.getByXpath("//XCUIElementTypeButton[@name='Login']").tap();
-        await expect(device.getByText("Welcome to Jobsafe")).toBeVisible();
+        await expect(device.getByXpath("//XCUIElementTypeStaticText[@name='OPEN · HIGH-SEVERITY']")).toBeVisible();
+        await expect(device.getByXpath("//XCUIElementTypeButton[@name='This week']")).toBeVisible();
+        await expect(device.getByXpath("//XCUIElementTypeStaticText[@name='DAYS SINCE LAST REPORT']")).toBeVisible();
+        await expect(device.getByXpath("///XCUIElementTypeStaticText[@name='DAYS SINCE LAST REPORT']")).toBeVisible();
     });
 
-    test("Email and Password fields are required and show error messages", async ({ device }) => {
+    test("Email and Password fields are required and show error messages with email validation error msg", async ({ device }) => {
         await device.getByXpath("//XCUIElementTypeTextField[@value='Email']").tap();
         await device.getByXpath("//XCUIElementTypeSecureTextField[@value='Choose a password']").tap();
         await device.getByXpath("//XCUIElementTypeTextField[@value='Email']").tap();
-        await expect(device.getByXpath("//XCUIElementTypeStaticText[@name='Email is Required!']")).toBeVisible();
-        await expect(device.getByXpath("//XCUIElementTypeStaticText[@name='Password is Required!']")).toBeVisible();
+        await expect(device.getByXpath("//XCUIElementTypeStaticText[@name='Email is required!']")).toBeVisible();
+        await expect(device.getByXpath("//XCUIElementTypeStaticText[@name='Password is required!']")).toBeVisible();
+    });
+
+    test("Email field shows error message with invalid email", async ({ device }) => {
+        await device.getByXpath("//XCUIElementTypeTextField[@value='Email']").fill(invalidEmail);
+        await expect(device.getByXpath("//XCUIElementTypeStaticText[@name='Email is invalid!']")).toBeVisible();
     });
 
     test("Test login with wrong credentials", async ({ device }) => {
@@ -45,11 +55,9 @@ test.describe('Login page', () => {
 
     test("No Account? Sign Up link is working", async ({ device }) => {
         await device.getByXpath("//XCUIElementTypeButton[@name='No Account? Create an account']").tap();
-        const button = device.getByXpath("//XCUIElementTypeButton[@name='Register & start your FREE trial']");
-        while (!(await button.isVisible({ timeout: 1000 }).catch(() => false))) {
-            await device.scroll();
-        }
-        await expect(device.getByXpath("//XCUIElementTypeButton[@name='Register & start your FREE trial']")).toBeVisible();
+        await expect(device.getByXpath("//XCUIElementTypeStaticText[@name='Surname']")).toBeVisible();
+        await expect(device.getByXpath("//XCUIElementTypeStaticText[@name='Email address']")).toBeVisible();
+        await expect(device.getByXpath("//XCUIElementTypeStaticText[@name='Confirm email address']")).toBeVisible();
+        await expect(device.getByXpath("//XCUIElementTypeStaticText[@name='Confirm password']")).toBeVisible();
     });
-
 });

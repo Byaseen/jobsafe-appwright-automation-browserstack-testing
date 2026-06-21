@@ -23,7 +23,7 @@ export default defineConfig({
       name: "android-browserstack",
       use: {
         platform: Platform.ANDROID,
-        buildPath: "./apps/jobsafe-tst-app.apk",
+        buildPath: "./apps/jobsafe-1.19.4-TST-20260616-1436.aab",
         device: {
           provider: "browserstack",
           name: "Google Pixel 8",
